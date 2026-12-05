@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2E5A44" />
+  <title>Namaz Times | Prayer Times & Events</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-9 9m9-9a9 9 0 0 0-9-9m9 9H3m9 9a9 9 0 0 1-9-9m9 9c16.5 0-30-13.5-30-30S16.5 12 33 12"></path></svg>
+      <span class="brand-title" id="brandTitle">Masjid Al-Noor</span>
+    </div>
+    <button class="admin-pill" id="adminBtn" aria-label="Open Admin Panel">
+      <svg class="admin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+      <span>Admin</span>
+    </button>
+    <button class="admin-pill" id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg class="admin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79"></path></svg>
+      <span>Theme</span>
+    </button>
+  </header>
+
+  <main class="dashboard">
+    <!-- Hero Header (Glass over gradient) -->
+    <section class="hero">
+      <svg class="hero-bg" viewBox="0 0 120 100" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="heroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#2E5A44" />
+            <stop offset="100%" stop-color="#6CA07C" />
+          </linearGradient>
+        </defs>
+        <rect width="120" height="100" fill="url(#heroGrad)" />
+        <path d="M 5 62 L 12 48 L 22 48 L 27 62 L 35 62 L 42 40 L 48 62 L 55 62 L 60 42 L 68 62 L 75 62 L 82 46 L 90 62 L 95 62" fill="rgba(255,255,255,0.3)" />
+        <path d="M 8 62 Q 18 22 30 62 T 52 62 T 74 62 T 92 62" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" />
+        <path d="M 82 28 a 6 6 0 1 0 0 12 a 6 6 0 1 0 0 -12" fill="rgba(255,255,255,0.45)" />
+        <path d="M 86 28 a 6 6 0 1 1 0 12 a 6 6 0 1 1 0 -12" fill="#1B5E3A" />
+      </svg>
+      <div class="hero-inner glass-card">
+          <div class="clocks">
+            <div class="analog-wrap neo-surface">
+              <div class="clock-container" role="img" aria-label="Analog clock">
+                <div class="clock" id="analogClock"></div>
+              </div>
+            </div>
+            <div class="digital-wrap glass-card">
+              <div class="digital-time" id="digitalTime">12:00:00 AM</div>
+              <div class="digital-date" id="digitalDate">Saturday</div>
+            </div>
+          </div>
+
+        <div class="countdown pill">
+          <span class="label">Next Prayer</span>
+          <span class="name" id="nextPrayerName">Fajr</span>
+          <span class="left" id="countdownLeft">Time left: 0 hr 0 min</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Date Card -->
+    <section class="date-card glass-card">
+      <div class="date-pill neo-surface">
+        <span class="hijri" id="hijriDate">1 Muharram 1446 AH</span>
+        <span class="gregorian" id="gregorianDate">Saturday, July 6, 2024</span>
+      </div>
+    </section>
+
+    <!-- Prayer Timings (Neumorphic rows) -->
+    <section class="prayer-section">
+      <h2 class="section-title">Prayer Timings</h2>
+      <div class="location-row">
+        <svg class="loc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
+        <span class="loc-name" id="locationName">New Delhi, India</span>
+      </div>
+      <div class="prayer-list" id="prayerList"></div>
+    </section>
+
+    <!-- Upcoming Events (read-only on home) -->
+    <section class="events-section">
+      <h2 class="section-title">Upcoming Events</h2>
+      <div class="events-list" id="eventsList"></div>
+    </section>
+  </main>
+
+  <!-- Admin Login Modal -->
+  <div class="modal-backdrop" id="loginBackdrop"></div>
+  <div class="admin-login glass-modal" id="adminLogin">
+    <div class="login-header">
+      <svg class="lock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+      <h2>Admin Panel</h2>
+    </div>
+    <p class="login-sub">Enter the password to manage prayer times and events.</p>
+    <form id="loginForm">
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" id="adminPassword" placeholder="Enter password" />
+      </div>
+      <p id="loginError" class="error-msg"></p>
+      <button type="submit" class="btn-sage pill-btn">Unlock</button>
+    </form>
+  </div>
+
+  <!-- Admin Panel -->
+  <div class="admin-backdrop" id="adminBackdrop"></div>
+  <div class="admin-panel glass-modal" id="adminPanel">
+    <div class="admin-header">
+      <div class="admin-brand">
+        <svg class="settings-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-1A1.65 1.65 0 0 0 9 14a1.65 1.65 0 0 0 0-3.34l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82-.33 1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v1a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.15z"></path></svg>
+        <span>Admin Dashboard</span>
+      </div>
+      <button class="logout-pill pill-btn" id="logoutBtn">Logout</button>
+    </div>
+    <div class="admin-tabs">
+      <button class="tab active" data-tab="timings">Prayer Timings</button>
+      <button class="tab" data-tab="events">Events</button>
+    </div>
+    <div class="admin-content">
+      <div class="tab-pane active" id="tabTimings">
+        <div class="input-group">
+          <label>Locality / Mosque Name</label>
+          <input type="text" id="adminLocation" placeholder="e.g. Masjid Al-Noor" />
+        </div>
+        <div class="prayer-grid" id="adminPrayerGrid"></div>
+        <button class="btn-sage pill-btn w-full" id="saveTimingsBtn">Save Timings & Location</button>
+      </div>
+      <div class="tab-pane" id="tabEvents">
+        <div class="events-admin-list" id="eventsAdminList"></div>
+        <button class="btn-gold pill-btn w-full" id="openAddEventBtn">+ Add New Event</button>
+        <div class="add-event-form glass-card" id="addEventForm" style="display:none;">
+          <h3>Add Event</h3>
+          <div class="input-group">
+            <label>Title</label>
+            <input type="text" id="evtTitle" placeholder="e.g. Jummah Khutbah" />
+          </div>
+          <div class="input-group">
+            <label>Date</label>
+            <input type="date" id="evtDate" />
+          </div>
+          <div class="input-group">
+            <label>Time</label>
+            <input type="time" id="evtTime" />
+          </div>
+          <div class="input-group">
+            <label>Description</label>
+            <textarea id="evtDesc" rows="2" placeholder="Event details..."></textarea>
+          </div>
+          <div class="input-group">
+            <label>Category</label>
+            <select id="evtCategory">
+              <option value="Community">Community</option>
+              <option value="Jummah">Jummah</option>
+              <option value="Taraweeh">Taraweeh</option>
+              <option value="Iftar">Iftar</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="pill-btn btn-outline" id="cancelAddEvent">Cancel</button>
+            <button type="button" class="pill-btn btn-gold" id="saveAddEvent">Create Event</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
